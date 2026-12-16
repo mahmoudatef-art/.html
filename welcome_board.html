@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to the Board — Interactive Analytics</title>
+</head>
+<body style="margin:0; padding:0; background:#060b19;">
+  <div id="wb-root" style="position:relative; width:100%; min-height:100vh; overflow:hidden; font-family:'Segoe UI', system-ui, sans-serif; color:#f8fafc; background:radial-gradient(circle at 18% 20%, #1e3a8a 0%, #0f172a 50%, #060b19 100%); display:flex; flex-direction:column; justify-content:space-between; padding:38px 44px; box-sizing:border-box;">
+    <canvas id="wb-canvas" style="position:absolute; inset:0; width:100%; height:100%; z-index:1; cursor:pointer;"></canvas>
+
+    <div style="position:relative; z-index:2; pointer-events:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+        <div style="display:inline-flex; align-items:center; gap:9px; padding:7px 16px; border-radius:999px; background:rgba(255,255,255,0.08); border:1px solid rgba(148,163,184,0.28); font-size:11px; font-weight:600; letter-spacing:1.3px; text-transform:uppercase; color:#bae6fd;">
+          <span style="width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 10px #22c55e;"></span>
+          Interactive Analytics
+        </div>
+        <div style="font-size:12px; color:#94a3b8;">Move mouse or click anywhere to interact with bubbles</div>
+      </div>
+
+      <h1 style="margin:0 0 12px 0; font-size:40px; font-weight:800; line-height:1.15;">
+        Welcome to the <span style="background:linear-gradient(90deg,#38bdf8,#818cf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Board</span>
+      </h1>
+      <p style="margin:0 0 30px 0; max-width:640px; font-size:15px; line-height:1.6; color:#cbd5e1;">
+        Explore executive KPIs, performance trends, and top-performing segments across your report.
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(3, minmax(190px, 1fr)); gap:18px; pointer-events:auto;">
+        <div class="wb-card" style="padding:22px; border-radius:16px; background:rgba(15,23,42,0.58); border:1px solid rgba(148,163,184,0.26); backdrop-filter:blur(10px); transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; cursor:pointer;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <span style="font-size:11px; font-weight:700; letter-spacing:1.3px; color:#38bdf8; background:rgba(56,189,248,0.14); padding:4px 10px; border-radius:999px;">PAGE 01</span>
+            <span style="font-size:20px;">📊</span>
+          </div>
+          <div style="font-size:20px; font-weight:700; color:#ffffff; margin-bottom:6px;">Overview</div>
+          <div style="font-size:13px; color:#cbd5e1; margin-bottom:16px;">Executive KPIs &amp; Summary</div>
+          <div style="font-size:13px; font-weight:600; color:#7dd3fc;">Open Overview →</div>
+        </div>
+
+        <div class="wb-card" style="padding:22px; border-radius:16px; background:rgba(15,23,42,0.58); border:1px solid rgba(148,163,184,0.26); backdrop-filter:blur(10px); transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; cursor:pointer;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <span style="font-size:11px; font-weight:700; letter-spacing:1.3px; color:#38bdf8; background:rgba(56,189,248,0.14); padding:4px 10px; border-radius:999px;">PAGE 02</span>
+            <span style="font-size:20px;">📈</span>
+          </div>
+          <div style="font-size:20px; font-weight:700; color:#ffffff; margin-bottom:6px;">Performance</div>
+          <div style="font-size:13px; color:#cbd5e1; margin-bottom:16px;">Growth &amp; Trend Analysis</div>
+          <div style="font-size:13px; font-weight:600; color:#7dd3fc;">Open Performance →</div>
+        </div>
+
+        <div class="wb-card" style="padding:22px; border-radius:16px; background:rgba(15,23,42,0.58); border:1px solid rgba(148,163,184,0.26); backdrop-filter:blur(10px); transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; cursor:pointer;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <span style="font-size:11px; font-weight:700; letter-spacing:1.3px; color:#38bdf8; background:rgba(56,189,248,0.14); padding:4px 10px; border-radius:999px;">PAGE 03</span>
+            <span style="font-size:20px;">🏆</span>
+          </div>
+          <div style="font-size:20px; font-weight:700; color:#ffffff; margin-bottom:6px;">Top 10</div>
+          <div style="font-size:13px; color:#cbd5e1; margin-bottom:16px;">Leading Products &amp; Segments</div>
+          <div style="font-size:13px; font-weight:600; color:#7dd3fc;">Open Top 10 →</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:relative; z-index:2; margin-top:24px; padding-top:14px; border-top:1px solid rgba(148,163,184,0.2); display:flex; justify-content:space-between; font-size:12px; color:#94a3b8; pointer-events:none;">
+      <span>Prepared by <strong style="color:#e2e8f0;">Mahmoud Atef</strong> • Data &amp; Analytics</span>
+      <span>Interactive JavaScript Bubbles</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var root = document.getElementById('wb-root');
+      var canvas = document.getElementById('wb-canvas');
+      if (!root || !canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = 0, h = 0;
+      var mouse = { x: -9999, y: -9999, active: false };
+      var bubbles = [];
+      var ripples = [];
+
+      function resize() {
+        w = canvas.width = root.clientWidth || 900;
+        h = canvas.height = root.clientHeight || 520;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function makeBubble(randomY) {
+        var r = 10 + Math.random() * 34;
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : h + r + Math.random() * 60,
+          r: r,
+          vy: -(0.35 + Math.random() * 0.95),
+          vx: (Math.random() - 0.5) * 0.45,
+          alpha: 0.25 + Math.random() * 0.45,
+          hue: Math.random() > 0.4 ? '56,189,248' : '129,140,248'
+        };
+      }
+
+      for (var i = 0; i < 28; i++) bubbles.push(makeBubble(true));
+
+      root.addEventListener('mousemove', function(e) {
+        var rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      });
+      root.addEventListener('mouseleave', function() {
+        mouse.active = false;
+      });
+
+      root.addEventListener('click', function(e) {
+        var rect = canvas.getBoundingClientRect();
+        var cx = e.clientX - rect.left;
+        var cy = e.clientY - rect.top;
+        ripples.push({ x: cx, y: cy, r: 8, maxR: 95, alpha: 0.8 });
+        for (var k = 0; k < 5; k++) {
+          var b = makeBubble(false);
+          b.x = cx + (Math.random() - 0.5) * 30;
+          b.y = cy + (Math.random() - 0.5) * 30;
+          b.r = 6 + Math.random() * 14;
+          b.vx = (Math.random() - 0.5) * 2.4;
+          b.vy = -(1.0 + Math.random() * 1.8);
+          bubbles.push(b);
+          if (bubbles.length > 48) bubbles.shift();
+        }
+      });
+
+      var cards = root.querySelectorAll('.wb-card');
+      cards.forEach(function(card) {
+        card.addEventListener('mouseenter', function() {
+          card.style.transform = 'translateY(-7px)';
+          card.style.borderColor = 'rgba(56,189,248,0.85)';
+          card.style.boxShadow = '0 16px 32px rgba(2,6,23,0.6), 0 0 22px rgba(56,189,248,0.28)';
+        });
+        card.addEventListener('mouseleave', function() {
+          card.style.transform = 'translateY(0)';
+          card.style.borderColor = 'rgba(148,163,184,0.26)';
+          card.style.boxShadow = 'none';
+        });
+      });
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (var i = 0; i < bubbles.length; i++) {
+          var b = bubbles[i];
+          if (mouse.active) {
+            var dx = b.x - mouse.x;
+            var dy = b.y - mouse.y;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 130 && dist > 1) {
+              var force = (130 - dist) / 130;
+              b.x += (dx / dist) * force * 2.4;
+              b.y += (dy / dist) * force * 2.4;
+            }
+          }
+          b.x += b.vx;
+          b.y += b.vy;
+
+          if (b.y < -b.r - 20 || b.x < -b.r - 40 || b.x > w + b.r + 40) {
+            bubbles[i] = makeBubble(false);
+            continue;
+          }
+
+          var grad = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.1, b.x, b.y, b.r);
+          grad.addColorStop(0, 'rgba(255,255,255,' + (b.alpha + 0.25) + ')');
+          grad.addColorStop(0.55, 'rgba(' + b.hue + ',' + b.alpha + ')');
+          grad.addColorStop(1, 'rgba(' + b.hue + ',0.03)');
+
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(186,230,253,' + (b.alpha * 0.7) + ')';
+          ctx.stroke();
+        }
+
+        for (var j = ripples.length - 1; j >= 0; j--) {
+          var rp = ripples[j];
+          rp.r += 2.8;
+          rp.alpha -= 0.02;
+          if (rp.alpha <= 0) { ripples.splice(j, 1); continue; }
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(56,189,248,' + rp.alpha + ')';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>
